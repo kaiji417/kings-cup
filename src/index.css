@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── ローカルフォント定義 ─── */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Inter-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/Inter-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/Inter-ExtraBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/PlayfairDisplay-Bold.woff2') format('woff2');
+}
+
+/* ─── ネイティブアプリUX: Webっぽさの排除 ─── */
+
+/* タップ時のハイライト（グレー背景）を完全に無効化 */
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  /* iOS長押しメニュー無効化 */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ただし入力フィールドとモーダル内テキストはテキスト選択を許可 */
+input,
+textarea,
+.scroll-container {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* ─── iOSセーフエリア対応（ノッチ・ホームインジケーター） ─── */
+html {
+  height: 100%;
+  /* viewport-fit=cover とセット */
+}
+
+body {
+  background-color: #050505;
+  color: #ffffff;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  /* Safe area insets */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  /* モバイル完全高さ対応 */
+  min-height: 100dvh;
+  min-height: -webkit-fill-available;
+}
+
+/* ─── スムーズスクロール（慣性スクロール）────────────── */
+.scroll-container {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* ─── ユーティリティ ─── */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+/* ─── カード シャドウ ─── */
+.card-shadow {
+  box-shadow: 0 10px 30px -5px rgba(212, 175, 55, 0.3);
+}
+
+/* ─── カスタムスクロールバー（ルールモーダル内） ─── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
+}

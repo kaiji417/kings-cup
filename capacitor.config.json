@@ -1,0 +1,10 @@
+{
+  "appId": "com.kaiji.kingscup",
+  "appName": "Kings Cup",
+  "webDir": "dist",
+  "plugins": {
+    "AdMob": {
+      "appId": "ca-app-pub-5698411470681665~8176375663"
+    }
+  }
+}
