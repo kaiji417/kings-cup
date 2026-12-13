@@ -31,15 +31,6 @@ const ja = {
     reset: 'リセット',
     resetGameConfirm: 'ゲームをリセットしますか？',
     resetGame: 'リセット',
-    // 課金
-    purchaseButton: '広告OFF + カスタマイズ解放',
-    purchaseButtonWithPrice: (price) => `${price} で広告OFF + カスタマイズ解放`,
-    restorePurchase: '以前購入した方はこちら',
-    purchaseSuccess: '購入完了！広告OFF + カスタマイズが有効になりました',
-    purchaseCancelled: '購入がキャンセルされました',
-    purchaseFailed: '購入に失敗しました。もう一度お試しください',
-    restoreSuccess: '購入を復元しました！',
-    restoreFailed: '復元できる購入が見つかりませんでした',
     // ルール名
     rules: {
         'A': '1人指名',
@@ -65,12 +56,12 @@ const ja = {
         '5': '男性全員が飲む',
         '6': '女性全員が飲む',
         '7': '全員で飲む',
-        '8': '一緒に飲む相手を1人選ぶ。以降、自分が飲むときその人も飲む',
+        '8': '一緒に飲む相方を1人選ぶ。今後自分が飲むときその人も飲む',
         '9': '引いた人と目が合った人は飲む。次の9が出たら対象を変更',
         '10': '新しいルールを1つ作る。(外来語禁止など)ゲーム終了まで有効',
         'J': '山手線ゲームなどミニゲームを実施。負けた人が飲む',
-        'Q': 'クエスチョンマスターになる。この人の質問に答えたら飲む。次のQが出たら対象を変更',
-        'K': 'カップに好きなお酒を注ぐ。4枚目のKを引いた人がカップを全て飲み干す！',
+        'Q': '今後この人の質問に答えたら飲む。次のQが出たら対象を変更',
+        'K': 'カップに好きな飲み物を注ぐ。4枚目のKを引いた人がカップを全て飲み干す！',
     },
 }
 
@@ -102,15 +93,6 @@ const en = {
     reset: 'Reset',
     resetGameConfirm: 'Reset the game?',
     resetGame: 'Reset',
-    // 課金
-    purchaseButton: 'Remove Ads + Customize Rules',
-    purchaseButtonWithPrice: (price) => `${price} — Remove Ads + Customize`,
-    restorePurchase: 'Restore purchase',
-    purchaseSuccess: 'Purchase complete! Ads removed & customization unlocked.',
-    purchaseCancelled: 'Purchase cancelled',
-    purchaseFailed: 'Purchase failed. Please try again.',
-    restoreSuccess: 'Purchase restored!',
-    restoreFailed: 'No previous purchase found',
     // ルール名
     rules: {
         'A': 'Nominate',
@@ -147,8 +129,8 @@ const en = {
 
 // 端末の言語を検出
 const detectLanguage = () => {
-    const lang = navigator.language || navigator.userLanguage || 'en'
-    return lang.startsWith('ja') ? 'ja' : 'en'
+    const langs = navigator.languages?.length ? navigator.languages : [navigator.language || navigator.userLanguage || 'en']
+    return langs.some(l => l.startsWith('ja')) ? 'ja' : 'en'
 }
 
 const translations = { ja, en }
