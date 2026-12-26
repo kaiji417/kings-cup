@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://kings-cup.nomikai.workers.dev/sitemap.xml
