@@ -630,6 +630,10 @@ const App = () => {
             )}
 
             <footer className="w-full shrink-0 py-1 text-center text-[11px] text-gray-500">
+                                <div className="mb-1 flex justify-center gap-4">
+                    <a href="https://twitter.com/intent/tweet?text=%E3%82%AD%E3%83%B3%E3%82%B0%E3%82%B9%E3%82%AB%E3%83%83%E3%83%97%E3%81%A7%E9%A3%B2%E3%81%BF%E4%BC%9A%E3%82%92%E7%9B%9B%E3%82%8A%E4%B8%8A%E3%81%92%E3%82%88%E3%81%86%EF%BC%81%E7%99%BB%E9%8C%B2%E4%B8%8D%E8%A6%81%E3%80%81%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%81%A7%E3%81%99%E3%81%90%E9%81%8A%E3%81%B9%E3%82%8B&url=https%3A%2F%2Fkings-cup.nomikai.workers.dev%2F" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">Xでシェア</a>
+                    <a href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fkings-cup.nomikai.workers.dev%2F" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">LINEで送る</a>
+                </div>
                 <a href="./rules.html" className="underline underline-offset-2 hover:text-gold">ルール説明</a>
                 <span className="mx-2">·</span>
                 <a href="./privacy.html" className="underline underline-offset-2 hover:text-gold">プライバシーポリシー</a>
