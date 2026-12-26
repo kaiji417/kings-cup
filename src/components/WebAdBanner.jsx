@@ -38,6 +38,8 @@ const WebAdBanner = () => {
     }, [isNative, hasAdSenseConfig])
 
     if (isNative) return null
+    // AdSense未設定時はプレースホルダーを表示しない（審査・見た目対策）
+    if (!hasAdSenseConfig) return null
 
     return (
         <aside

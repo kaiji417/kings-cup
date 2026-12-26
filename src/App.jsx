@@ -305,6 +305,9 @@ const App = () => {
     const [showResetConfirm, setShowResetConfirm] = useState(false)
     const [kingFlash, setKingFlash] = useState(null) // 'normal' | 'dangerous' | null
     const [popCrownIndex, setPopCrownIndex] = useState(-1)
+    const [ageConfirmed, setAgeConfirmed] = useState(() => {
+        try { return localStorage.getItem('kingsCupAgeConfirmed') === '1' } catch { return false }
+    })
 
     // ─── オーディオ（HTML Audio + cloneNode 方式）──────────────
     // cloneNode() は既にロード済みのデータを共有するため、
@@ -626,7 +629,34 @@ const App = () => {
                 </footer>
             )}
 
+            <footer className="w-full shrink-0 py-1 text-center text-[11px] text-gray-500">
+                <a href="./rules.html" className="underline underline-offset-2 hover:text-gold">ルール説明</a>
+                <span className="mx-2">·</span>
+                <a href="./privacy.html" className="underline underline-offset-2 hover:text-gold">プライバシーポリシー</a>
+                <span className="mx-2">·</span>
+                <span>20歳未満の飲酒は法律で禁止されています</span>
+            </footer>
+
             <WebAdBanner />
+
+            {!ageConfirmed && (
+                <div className="fixed inset-0 z-[60] bg-black/95 flex flex-col items-center justify-center text-center p-6">
+                    <h2 className="text-3xl font-serif font-black text-gold mb-4">年齢確認</h2>
+                    <p className="text-gray-300 text-sm leading-relaxed max-w-sm mb-3">
+                        このゲームは飲酒を伴う遊び方を含むパーティーカードゲームです。
+                        お酒を飲む場合は20歳以上の方のみご利用ください。
+                    </p>
+                    <p className="text-gray-400 text-sm leading-relaxed max-w-sm mb-8">
+                        ソフトドリンクやジュースでも同じように楽しめます。無理な飲酒はせず、適量を守ってください。
+                    </p>
+                    <button
+                        onClick={() => { try { localStorage.setItem('kingsCupAgeConfirmed', '1') } catch {} setAgeConfirmed(true) }}
+                        className="w-full max-w-xs px-6 py-4 bg-gold text-black font-bold text-base rounded-full active:scale-95 transition-all"
+                    >
+                        20歳以上です／ソフトドリンクで遊びます
+                    </button>
+                </div>
+            )}
 
             <SettingsModal
                 isOpen={isSettingsOpen}
