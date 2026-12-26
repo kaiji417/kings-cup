@@ -567,7 +567,7 @@ const App = () => {
                             </div>
                         </div>
 
-                        <div className="relative w-56 sm:w-60 md:w-64 mx-auto shrink-0 perspective-1000" style={{ height: 'min(21rem, 38dvh)' }}>
+                        <div className="relative mx-auto shrink-0 perspective-1000" style={{ width: 'min(16rem, 72vw, calc(38dvh * 5 / 7))', aspectRatio: '5 / 7' }}>
                             {/* キング引いた時のフラッシュオーバーレイ */}
                             {kingFlash && (
                                 <div className={`absolute inset-0 z-20 rounded-3xl pointer-events-none animate-king-flash ${
