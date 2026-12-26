@@ -3,6 +3,7 @@ import { Haptics, ImpactStyle } from '@capacitor/haptics'
 import { StatusBar, Style } from '@capacitor/status-bar'
 import { SplashScreen } from '@capacitor/splash-screen'
 import { t, lang } from './i18n'
+import WebAdBanner from './components/WebAdBanner'
 
 // ─── ゲームロジック ───────────────────────────────────────
 const SUITS = ['♠', '♥', '♦', '♣']
@@ -624,6 +625,8 @@ const App = () => {
                     designed by kaiji
                 </footer>
             )}
+
+            <WebAdBanner />
 
             <SettingsModal
                 isOpen={isSettingsOpen}
